@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Short URL Roll Updater",
+  "version": "1.0",
+  "permissions": ["storage", "tabs", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Roll URL Updater"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}
