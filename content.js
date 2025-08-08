@@ -10,7 +10,7 @@ panel.innerHTML = `
   <button class="ext_btn" id="minimizeBtn">Close</button>
   <h4 style="margin:5px 0;">URL Panel</h4>
   <input type="text" id="shortUrl" placeholder="Short URL">
-  <button class="ext_btn" id="openBtn">Open</button>
+ <button class="ext_btn" id="openBtn">Open</button> 
   <button class="ext_btn" id="saveBtn">Save URL</button>
   <div class="btn_group">
   <button class="inc_btn ext_btn" id="incBtn">Increment</button>
@@ -77,14 +77,21 @@ panel.querySelector('#saveBtn').addEventListener('click', () => {
     chrome.storage.local.set({ shortUrl: savedShortUrl, currentUrl: currentUrl }, () => {
         alert("URL saved!");
     });
+
+    openButton();
 });
 
 // Open URL button
 panel.querySelector('#openBtn').addEventListener('click', () => {
-    if (!currentUrl) currentUrl = savedShortUrl;
+    openButton();
+});
+
+
+function openButton (){
+if (!currentUrl) currentUrl = savedShortUrl;
     shortUrlInput.value = currentUrl; // Always show updated in box
     chrome.runtime.sendMessage({ action: "openShortUrl", url: currentUrl });
-});
+}
 
 // Increment last char
 panel.querySelector('#incBtn').addEventListener('click', () => {
